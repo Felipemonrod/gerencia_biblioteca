@@ -1,0 +1,264 @@
+{
+  "info": {
+    "name": "Sistema de Gestão de Biblioteca",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Autores",
+      "item": [
+        {
+          "name": "Cadastrar Autor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/autores", "host": ["localhost"], "port": "8080", "path": ["autores"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Machado de Assis\",\n  \"nacionalidade\": \"Brasileiro\",\n  \"dataNascimento\": \"1839-06-21\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Todos os Autores",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/autores", "host": ["localhost"], "port": "8080", "path": ["autores"] }
+          }
+        },
+        {
+          "name": "Buscar Autor por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/autores/1", "host": ["localhost"], "port": "8080", "path": ["autores", "1"] }
+          }
+        },
+        {
+          "name": "Atualizar Autor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/autores/1", "host": ["localhost"], "port": "8080", "path": ["autores", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Machado de Assis\",\n  \"nacionalidade\": \"Brasileiro\",\n  \"dataNascimento\": \"1839-06-21\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar Autor",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/autores/1", "host": ["localhost"], "port": "8080", "path": ["autores", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categorias",
+      "item": [
+        {
+          "name": "Cadastrar Categoria",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/categorias", "host": ["localhost"], "port": "8080", "path": ["categorias"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Romance\",\n  \"descricao\": \"Livros de ficção romântica e dramática\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Todas as Categorias",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/categorias", "host": ["localhost"], "port": "8080", "path": ["categorias"] }
+          }
+        },
+        {
+          "name": "Buscar Categoria por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/categorias/1", "host": ["localhost"], "port": "8080", "path": ["categorias", "1"] }
+          }
+        },
+        {
+          "name": "Atualizar Categoria",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/categorias/1", "host": ["localhost"], "port": "8080", "path": ["categorias", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Romance\",\n  \"descricao\": \"Livros de ficção romântica e dramática\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar Categoria",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/categorias/1", "host": ["localhost"], "port": "8080", "path": ["categorias", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Livros",
+      "item": [
+        {
+          "name": "Cadastrar Livro",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/livros", "host": ["localhost"], "port": "8080", "path": ["livros"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dom Casmurro\",\n  \"isbn\": \"978-85-359-0277-5\",\n  \"anoPublicacao\": 1899,\n  \"autor\": { \"id\": 1 },\n  \"categoria\": { \"id\": 1 }\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Todos os Livros",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/livros", "host": ["localhost"], "port": "8080", "path": ["livros"] }
+          }
+        },
+        {
+          "name": "Buscar Livro por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/livros/1", "host": ["localhost"], "port": "8080", "path": ["livros", "1"] }
+          }
+        },
+        {
+          "name": "Buscar Livro por Titulo",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/livros?titulo=Dom",
+              "host": ["localhost"], "port": "8080", "path": ["livros"],
+              "query": [{ "key": "titulo", "value": "Dom" }]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Livro",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/livros/1", "host": ["localhost"], "port": "8080", "path": ["livros", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Dom Casmurro\",\n  \"isbn\": \"978-85-359-0277-5\",\n  \"anoPublicacao\": 1899,\n  \"autor\": { \"id\": 1 },\n  \"categoria\": { \"id\": 1 }\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar Livro",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/livros/1", "host": ["localhost"], "port": "8080", "path": ["livros", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Membros",
+      "item": [
+        {
+          "name": "Cadastrar Membro",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/membros", "host": ["localhost"], "port": "8080", "path": ["membros"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva\",\n  \"endereco\": \"Rua das Flores, 123\",\n  \"telefone\": \"(11) 99999-1234\",\n  \"email\": \"joao.silva@email.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Todos os Membros",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/membros", "host": ["localhost"], "port": "8080", "path": ["membros"] }
+          }
+        },
+        {
+          "name": "Buscar Membro por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/membros/1", "host": ["localhost"], "port": "8080", "path": ["membros", "1"] }
+          }
+        },
+        {
+          "name": "Atualizar Membro",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/membros/1", "host": ["localhost"], "port": "8080", "path": ["membros", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva\",\n  \"endereco\": \"Rua das Flores, 123\",\n  \"telefone\": \"(11) 99999-1234\",\n  \"email\": \"joao.silva@email.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Deletar Membro",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:8080/membros/1", "host": ["localhost"], "port": "8080", "path": ["membros", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Emprestimos",
+      "item": [
+        {
+          "name": "Realizar Emprestimo",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "http://localhost:8080/emprestimos", "host": ["localhost"], "port": "8080", "path": ["emprestimos"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLivro\": 1,\n  \"idMembro\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar Devolucao",
+          "request": {
+            "method": "PUT",
+            "url": { "raw": "http://localhost:8080/emprestimos/1/devolver", "host": ["localhost"], "port": "8080", "path": ["emprestimos", "1", "devolver"] }
+          }
+        },
+        {
+          "name": "Listar Emprestimos Ativos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/emprestimos/ativos", "host": ["localhost"], "port": "8080", "path": ["emprestimos", "ativos"] }
+          }
+        },
+        {
+          "name": "Listar Todos os Emprestimos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/emprestimos", "host": ["localhost"], "port": "8080", "path": ["emprestimos"] }
+          }
+        },
+        {
+          "name": "Buscar Emprestimo por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/emprestimos/1", "host": ["localhost"], "port": "8080", "path": ["emprestimos", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
